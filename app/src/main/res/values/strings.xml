@@ -1,3 +1,29 @@
 <resources>
     <string name="app_name">ScamLens</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_home_cd">Home tab</string>
+    <string name="nav_check">Check</string>
+    <string name="nav_check_cd">Check tab</string>
+    <string name="nav_history">History</string>
+    <string name="nav_history_cd">History tab</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_settings_cd">Settings tab</string>
+
+    <!-- Home screen -->
+    <string name="home_tagline">Claim-versus-evidence checks, local-first on Android. Never labels an item \"Safe\" from absence of evidence.</string>
+    <string name="home_example_title">Example: Refund claim vs. QR evidence</string>
+    <string name="home_example_body">If a message says a refund is coming but the UPI QR payload initiates a debit or recurring mandate, ScamLens flags a High Risk Contradiction before payment.</string>
+    <string name="home_status_title">Build status: Phase 1 foundations</string>
+    <string name="home_status_body">Core verdict logic and the UPI/QR parser prototype are ready in unit tests. Scanning, notification alerts, and sensitive permissions remain gated by Phase 0 research tasks.</string>
+    <string name="home_privacy_note">Local-first by design: zero server storage of user content, zero permissions requested in this build.</string>
+
+    <!-- Placeholder tabs -->
+    <string name="check_placeholder_title">Check (Phase 2)</string>
+    <string name="check_placeholder_body">Interactive paste, share, QR, and link checks are not wired yet. No fake scanning is shown in this build.</string>
+    <string name="history_placeholder_title">History (Phase 1)</string>
+    <string name="history_placeholder_body">Encrypted local case storage will appear here once the cache layer is added.</string>
+    <string name="settings_placeholder_title">Settings (Phase 1)</string>
+    <string name="settings_placeholder_body">Privacy controls, local cache deletion, and language options will be added here.</string>
 </resources>
