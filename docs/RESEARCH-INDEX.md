@@ -8,6 +8,7 @@
 - [README](../README.md) — Project pitch, refund-QR example, core principles, status, distribution, and team
 - [Product Requirements Document (PRD)](PRD.md) — Problem, audience, goals, non-goals, verdict taxonomy, v1/later scope, scam tiers, requirements, and research tasks 17–21
 - [Architecture](ARCHITECTURE.md) — Processing pipeline, India invariants, contradiction rules (`C1`–`C6`), alert system, sandbox tiers, privacy, and release integrity
+- [Core Claim-Evidence Model](core-model.md) — Pure-Kotlin claim-evidence domain model, verdict derivation invariants, and parser/rule integration points
 - [Roadmap](ROADMAP.md) — Phased checkboxes from Phase 0 research gates through Phase 3 hardening and post-v1 items
 - [Contributing Guide](../CONTRIBUTING.md) — Collaborator workflow, branch naming, PR checklist, and deterministic/privacy code rules
 - [Security Policy](../SECURITY.md) — Private vulnerability reporting, key custody, release integrity, and incident response

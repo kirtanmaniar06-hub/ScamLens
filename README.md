@@ -33,6 +33,7 @@ ScamLens is an **India-first Android cybersecurity project** built for a general
 ### Core Docs
 - [Product Requirements Document (PRD)](docs/PRD.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [Core Claim-Evidence Model](docs/core-model.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Contributing Guide](CONTRIBUTING.md)
 - [Security Policy](SECURITY.md)
