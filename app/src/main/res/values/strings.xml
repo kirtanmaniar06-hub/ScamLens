@@ -24,8 +24,13 @@
     <string name="check_placeholder_body">Interactive paste, share, QR, and link checks are not wired yet. No fake scanning is shown in this build.</string>
     <string name="history_placeholder_title">History (Phase 1)</string>
     <string name="history_placeholder_body">Encrypted local case storage will appear here once the cache layer is added.</string>
+    <string name="history_empty_body">No active local cases yet. Cached entries expire automatically after 24 hours and stay encrypted on this device.</string>
     <string name="settings_placeholder_title">Settings (Phase 1)</string>
     <string name="settings_placeholder_body">Privacy controls, local cache deletion, and language options will be added here.</string>
+    <string name="settings_cache_title">Local encrypted cache</string>
+    <string name="settings_cache_body">Cases are encrypted with Android Keystore AES-256-GCM, excluded from cloud backup, and expire after 24 hours.</string>
+    <string name="settings_delete_all_cache">Delete all cached cases</string>
+    <string name="settings_cache_cleared">All cached cases deleted from this device.</string>
 
     <!-- Verdict taxonomy (never "Safe") -->
     <string name="verdict_high_risk_label">High Risk Contradiction</string>

@@ -10,13 +10,17 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import app.scamlens.android.data.cache.CaseCacheRepository
+import app.scamlens.android.data.cache.InMemoryCaseCacheRepository
 import app.scamlens.android.ui.theme.Spacing
 
 /**
@@ -24,8 +28,12 @@ import app.scamlens.android.ui.theme.Spacing
  * until Phase 2 introduces multi-screen deep links and back-stack graphs.
  */
 @Composable
-fun ScamLensApp(modifier: Modifier = Modifier) {
+fun ScamLensApp(
+    caseCacheRepository: CaseCacheRepository = remember { InMemoryCaseCacheRepository() },
+    modifier: Modifier = Modifier,
+) {
     var currentDestination by rememberSaveable { mutableStateOf(AppDestination.Home) }
+    var cacheRefreshTick by remember { mutableIntStateOf(0) }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -54,9 +62,22 @@ fun ScamLensApp(modifier: Modifier = Modifier) {
         ) {
             when (currentDestination) {
                 AppDestination.Home -> HomeScreen()
-                AppDestination.Check -> CheckPlaceholderScreen()
-                AppDestination.History -> HistoryPlaceholderScreen()
-                AppDestination.Settings -> SettingsPlaceholderScreen()
+                AppDestination.Check -> CheckPlaceholderScreen(
+                    onCaseEvaluated = { result ->
+                        caseCacheRepository.save(result)
+                        cacheRefreshTick += 1
+                    },
+                )
+                AppDestination.History -> HistoryPlaceholderScreen(
+                    caseCacheRepository = caseCacheRepository,
+                    refreshTick = cacheRefreshTick,
+                )
+                AppDestination.Settings -> SettingsPlaceholderScreen(
+                    onDeleteAllCache = {
+                        caseCacheRepository.deleteAll()
+                        cacheRefreshTick += 1
+                    },
+                )
             }
         }
     }
