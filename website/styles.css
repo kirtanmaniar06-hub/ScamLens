@@ -1,0 +1,162 @@
+:root {
+  --bg: #f7f9fc;
+  --surface: #ffffff;
+  --text: #181c22;
+  --muted: #434a54;
+  --border: #d5dce6;
+  --primary: #1e3a5f;
+  --high-risk-bg: #fce8e6;
+  --high-risk-fg: #a50e0e;
+  --caution-bg: #fef3cd;
+  --caution-fg: #8a5300;
+  --verified-bg: #e6f4ea;
+  --verified-fg: #137333;
+  --insufficient-bg: #eceff1;
+  --insufficient-fg: #37474f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.site-header {
+  background: var(--primary);
+  color: #ffffff;
+  padding: 2.5rem 0 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  opacity: 0.85;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 1.05rem;
+  opacity: 0.95;
+}
+
+main section {
+  margin: 2rem 0;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+  color: var(--primary);
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.card.placeholder {
+  border-style: dashed;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+th, td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.badge {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.high-risk {
+  background: var(--high-risk-bg);
+  color: var(--high-risk-fg);
+}
+
+.caution {
+  background: var(--caution-bg);
+  color: var(--caution-fg);
+}
+
+.verified {
+  background: var(--verified-bg);
+  color: var(--verified-fg);
+}
+
+.insufficient {
+  background: var(--insufficient-bg);
+  color: var(--insufficient-fg);
+}
+
+.verify-list {
+  margin: 1rem 0 0;
+}
+
+.verify-list dt {
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.verify-list dd {
+  margin: 0.15rem 0 0;
+  word-break: break-word;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  background: #edf1f7;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+}
+
+.non-claims li {
+  margin-bottom: 0.4rem;
+}
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
