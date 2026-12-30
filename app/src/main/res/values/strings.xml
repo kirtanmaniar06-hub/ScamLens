@@ -26,4 +26,43 @@
     <string name="history_placeholder_body">Encrypted local case storage will appear here once the cache layer is added.</string>
     <string name="settings_placeholder_title">Settings (Phase 1)</string>
     <string name="settings_placeholder_body">Privacy controls, local cache deletion, and language options will be added here.</string>
+
+    <!-- Verdict taxonomy (never "Safe") -->
+    <string name="verdict_high_risk_label">High Risk Contradiction</string>
+    <string name="verdict_high_risk_meaning">Claim and technical evidence provably conflict. Stop before paying or sharing codes.</string>
+    <string name="verdict_caution_label">Caution — Verify</string>
+    <string name="verdict_caution_meaning">Explicit caution signals were found. Verify independently via an official channel.</string>
+    <string name="verdict_verified_label">Verified Official Match</string>
+    <string name="verdict_verified_meaning">Official registry indicators matched with zero contradictions found.</string>
+    <string name="verdict_insufficient_label">Insufficient Evidence</string>
+    <string name="verdict_insufficient_meaning">Not enough evidence to confirm or refute this claim. Do not treat this as safe.</string>
+    <string name="verdict_card_cd">Verdict: %1$s. %2$s</string>
+
+    <!-- Deep View -->
+    <string name="deep_view_title">Deep View</string>
+    <string name="deep_view_back">Back</string>
+    <string name="deep_view_sample_banner">Sample demo only — evaluated locally on static refund-QR example input. No data stored or sent.</string>
+    <string name="deep_view_claim_heading">Claim</string>
+    <string name="deep_view_claimed_entity">Claimed entity: %1$s</string>
+    <string name="deep_view_claimed_action">Claimed action: %1$s</string>
+    <string name="deep_view_evidence_heading">Evidence</string>
+    <string name="deep_view_no_evidence">No inspectable evidence available.</string>
+    <string name="deep_view_evidence_artifact">Artifact: %1$s</string>
+    <string name="deep_view_evidence_sender">Sender: %1$s</string>
+    <string name="deep_view_evidence_domain">Domain: %1$s</string>
+    <string name="deep_view_evidence_direction">Direction: %1$s</string>
+    <string name="deep_view_evidence_amount">Amount (INR): %1$s</string>
+    <string name="deep_view_evidence_recipient">Recipient: %1$s</string>
+    <string name="deep_view_evidence_mandate">Mandate: %1$s</string>
+    <string name="deep_view_contradictions_heading">Contradictions</string>
+    <string name="deep_view_no_contradictions">No structural contradictions detected.</string>
+    <string name="deep_view_rule_id">Rule %1$s</string>
+    <string name="deep_view_claim_side">Claim says: %1$s</string>
+    <string name="deep_view_evidence_side">Evidence shows: %1$s</string>
+    <string name="deep_view_next_step_heading">Safer next step</string>
+
+    <!-- Sample demo on Check tab -->
+    <string name="sample_demo_title">Sample Demo (Refund QR)</string>
+    <string name="sample_demo_body">Runs the real local UPI parser and C3/C4 rule engine on a static example to preview Deep View.</string>
+    <string name="sample_demo_button">Run sample demo</string>
 </resources>
