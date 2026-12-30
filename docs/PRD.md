@@ -102,6 +102,10 @@ Owned by **Kirtan Maniar** (`@kirtanmaniar06-hub`):
 | **20** | Play policy audit | Audit Google Play policy constraints for SMS, call, accessibility, and notification permissions |
 | **21** | Dataset ethics | Define ethical collection, consent, PII scrubbing, and retention boundaries for datasets |
 
+### Dataset v0 decisions for review
+
+For tasks 19 and 21, see the [dataset v0 proposal](DATASET-V0-PROPOSAL.md) and [existing evaluation requirements](EVALUATION-DATASET.md). The proposal defines how to count linked evidence, review imported labels, separate real and synthetic cases, and evaluate without data leakage. Source approval and implementation remain separate work.
+
 ## 10. Roles & Ownership (50-50 Split)
 
 **Principle:** Kirtan leads cybersecurity, Dev leads building/platform — these are decision rights, not sole workload. Feature ownership is split half-half end-to-end. Owner builds, the other reviews, no self-merges. Kirtan has final say on security-sensitive changes; Dev has final say on platform/UX.
