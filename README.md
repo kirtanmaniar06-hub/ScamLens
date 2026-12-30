@@ -49,6 +49,19 @@ ScamLens is an **India-first Android cybersecurity project** built for a general
 - [Evaluation & Dataset Spec](docs/EVALUATION-DATASET.md)
 - [Distribution](docs/DISTRIBUTION.md)
 
+## Build & Run Locally
+
+- **JDK:** 17 (Temurin or equivalent)
+- **Android Studio:** Ladybug (2024.2) or newer with Android SDK Platform 35 (API 35)
+- **Minimum Android SDK:** API 26 (Android 8.0)
+
+1. Open the repository root in Android Studio and let Gradle sync (generates the local wrapper if needed).
+2. Or run from the command line (using Gradle 8.11.1 or `./gradlew` once initialized):
+   ```bash
+   ./gradlew test lint assembleDebug
+   ```
+3. Run the `app` configuration on an Android emulator or physical device (API 26+).
+
 ## Distribution
 
 - **Now:** Website + Android APK (closed source for now).
