@@ -10,7 +10,7 @@
    - `docs/<short-name>` — documentation updates
    - `research/<short-name>` — research notes or spikes
 2. **Pull Requests:** Open a PR against `main` using `.github/pull_request_template.md`.
-3. **Review:** Every PR requires review and approval from the other founder/collaborator before merging.
+3. **Review:** Owner builds, the other founder reviews, and no self-merges are permitted. Kirtan has final say on security-sensitive changes; Dev has final say on platform/UX.
 
 ## PR Checklist
 

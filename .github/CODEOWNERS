@@ -1,0 +1,11 @@
+# Security & threat-model artifacts -> Kirtan Maniar
+docs/SECURITY-THREAT-MODEL.md @kirtanmaniar06-hub
+docs/EVALUATION-DATASET.md @kirtanmaniar06-hub
+docs/SCAM-CATALOGUE.md @kirtanmaniar06-hub
+SECURITY.md @kirtanmaniar06-hub
+
+# Shared project governance & core docs -> Both founders
+docs/PRD.md @cynox-66 @kirtanmaniar06-hub
+docs/ROADMAP.md @cynox-66 @kirtanmaniar06-hub
+docs/DECISIONS.md @cynox-66 @kirtanmaniar06-hub
+README.md @cynox-66 @kirtanmaniar06-hub

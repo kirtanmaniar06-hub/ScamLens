@@ -102,11 +102,27 @@ Owned by **Kirtan Maniar** (`@kirtanmaniar06-hub`):
 | **20** | Play policy audit | Audit Google Play policy constraints for SMS, call, accessibility, and notification permissions |
 | **21** | Dataset ethics | Define ethical collection, consent, PII scrubbing, and retention boundaries for datasets |
 
-## 10. Roles (TBD)
+## 10. Roles & Ownership (50-50 Split)
 
-- **Kirtan Maniar:** Owns open research tasks 17–21 and repository review/ownership.
-- **Dev Jaiswal:** Collaborator.
-- Detailed engineering, security, ML, and UI/UX ownership splits beyond tasks 17–21 are **TBD** and will be agreed per feature/PR.
+**Principle:** Kirtan leads cybersecurity, Dev leads building/platform — these are decision rights, not sole workload. Feature ownership is split half-half end-to-end. Owner builds, the other reviews, no self-merges. Kirtan has final say on security-sensitive changes; Dev has final say on platform/UX.
+
+### Phase 0 (Parallel)
+- **Dev Jaiswal (`@cynox-66`):** Roles/docs PR; Android skeleton + CI; claim-evidence core + verdict model; UPI/QR parser prototype (`C3`/`C4`).
+- **Kirtan Maniar (`@kirtanmaniar06-hub`):** Task 18 sideload/Play Protect test; Task 17 alert alternatives; Tasks 19+21 dataset + ethics; Task 20 Play policy audit; `C1`–`C6` rule specs + adversarial test cases.
+
+### Phase 1 Foundations
+- **Dev:** App shell/navigation/design system; verdict + Deep View UI; encrypted local case cache; website + APK download page.
+- **Kirtan:** Isolated-process parser sandbox; signed rule-bundle format + verification; permission/privacy audit checks in CI; dataset v0 + benchmark harness.
+
+### Phase 2 Features (Interleaved in Pairs)
+Features are built interleaved in pairs so both founders ship in parallel:
+- **Dev builds (7):** Paste/share/screenshot analyzer; QR + UPI scanner incl. AutoPay mandate; link/URL scanner; notification alert UI (design from Task 17); family co-verification + safe-word; Golden-Hour recovery packet; elderly/low-literacy + voice mode.
+- **Kirtan builds (8):** APK pre-install check + installed-app audit; SMS/message guard; call screening + digital-arrest panic mode; screen-share/remote-access shield; device security audit; hidden-instruction/prompt-injection inspector; deepfake media checker (abstention-first); community reporting + abuse resistance.
+
+### Phase 3 Hardening
+- **Dev:** OEM performance/battery testing; release pipeline + reproducible builds; website hardening implementation; demo + resume documentation.
+- **Kirtan:** Parser fuzzing + red-team evasion tests; OWASP MASVS + privacy/network audit; final benchmark + false-alarm sign-off; incident response / `security.txt`.
+- **Both sign off:** Final name, repo visibility, open-source decision, launch checklist.
 
 ## 11. Success Criteria
 
