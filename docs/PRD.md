@@ -1,0 +1,117 @@
+# Product Requirements Document (PRD)
+
+> *ScamLens* is a temporary working name.
+
+## 1. Problem
+
+Everyday Android users in India face high-velocity scams delivered over SMS, WhatsApp, voice calls, QR codes, links, and sideloaded APKs. Attackers rely on social engineering claims ("refund incoming", "KYC expired", "digital arrest", "pending challan") that directly contradict the underlying technical reality (debit QR codes, fake sender IDs, malicious APKs, or screen-sharing + OTP harvesting). Existing tools either rely on opaque blocklists that miss novel attacks or label unflagged items as "safe" when evidence is simply missing.
+
+## 2. Audience
+
+- **Primary:** General-audience Android users in India.
+- **Secondary:** Vulnerable and elderly users supported via simplified voice/elderly mode and family co-verification.
+
+## 3. Goals
+
+1. **Claim-versus-evidence verification:** Detect structural contradictions between what an interaction claims and what its technical/official evidence actually does, before the user pays or grants access.
+2. **Local-first privacy:** Keep user content on-device with zero server storage of user content (only non-critical functional data may be stored).
+3. **Deterministic, explainable verdicts:** Rules decide verdicts; ML supports without overriding structural contradictions; no LLM verdicts.
+4. **Engineering quality:** Build a resume-grade cybersecurity project through disciplined, feature-by-feature PRs. Product/SaaS only if it proves itself. No fixed timeline.
+
+## 4. Non-Goals & Non-Claims
+
+ScamLens explicitly does **not** claim or attempt to provide:
+
+- **No live deepfake certainty:** Deepfake analysis is abstention-first and never presented as definitive proof.
+- **No prompt-injection prevention in other AI:** Securing third-party AI assistants or chatbots against prompt injection is out of scope.
+- **No on-chain drainer simulation:** Web3/crypto transaction simulation and on-chain drainer analysis are out of scope.
+- **No guaranteed recovery:** Golden-Hour workflows assist with rapid reporting (e.g., `1930`), but cannot guarantee fund recovery.
+- **No `"Safe"` verdict:** Absence of evidence never produces a `"Safe"` label.
+
+## 5. Verdict Taxonomy
+
+| Verdict | Meaning | When Used |
+| :--- | :--- | :--- |
+| `High Risk Contradiction` | Hard structural mismatch between claim and evidence | A deterministic rule (e.g., refund claim vs. debit QR, official bank claim vs. non-`.bank.in`/invalid DLT) fires |
+| `Caution — Verify` | Suspicious signals or partial mismatch without definitive contradiction | Behavioural/ML risk signals, unverified urgency, or ambiguous metadata requiring manual verification |
+| `Verified Official Match` | Claim matches verified official invariants | Sender/domain/entity matches verified official registries (e.g., `.bank.in`, TRAI `1600`-series, valid DLT header) with no contradictions |
+| `Insufficient Evidence` | Not enough verifiable data to confirm or refute | Input lacks inspectable evidence; **never** reported as `"Safe"` |
+
+## 6. Scope & Features
+
+### v1 Features (Android)
+
+1. **Paste / Share / Screenshot Analyzer:** Inspect text, shared messages, and screenshots via on-device OCR and isolated parsers.
+2. **QR + UPI Analyzer (incl. Mandate):** Parse UPI URIs, direction (pay vs. collect), and AutoPay mandate parameters before payment.
+3. **Link Scanner:** Inspect URLs against official domain invariants (e.g., `.bank.in`) and optional opt-in checks.
+4. **APK Checker + Installed Audit:** Static inspection of APK files and audit of installed apps for high-risk permissions/sideloads.
+5. **Notification Alert System:** Timely warnings on incoming notifications *(pending Research Task 17)*.
+6. **Call Screening + Panic Mode:** Screen suspicious calls (e.g., non-`1600` institutional claims) and provide an immediate panic mode to interrupt active coercion.
+7. **SMS Guard:** Validate SMS claims against TRAI DLT sender suffixes (`-P`, `-S`, `-T`, `-G`) and official patterns.
+8. **Screen-Share Shield:** Detect active screen-sharing during sensitive banking/OTP flows and warn the user.
+9. **Family Co-Verification + Safe-Word:** Allow trusted family members to co-verify high-risk actions and use a shared safe-word against impersonation.
+10. **Golden-Hour Recovery:** Guided rapid-response workflow centered on `1930` and bank freeze steps.
+11. **Elderly / Voice Mode:** Simplified, voice-assisted interface for low-literacy or elderly users.
+12. **Device Audit:** Check device posture (e.g., call forwarding/MMI status, accessibility abuse, unknown-sources state).
+13. **Hidden-Instruction Inspector:** Detect hidden, zero-width, or obfuscated instructions in shared text/documents.
+14. **Deepfake Checker (Abstention-First):** Conservative media check that abstains when signal quality is insufficient.
+15. **Community Reporting:** Privacy-preserving submission of scam indicators without storing raw user content.
+
+### Later (Post-v1)
+
+- Browser extension (after v1)
+- iOS app (after browser extension)
+- International expansion (beyond India invariants)
+
+## 7. Scam Tiers
+
+| Tier | Objective | Covered Scenarios |
+| :--- | :--- | :--- |
+| **Tier 1 — Prevent** | Block or warn before irreversible action | Refund QR, residual collect, AutoPay mandate, fake bank/KYC SMS, APK trojan, MMI call forwarding, fake challan, WhatsApp GhostPairing |
+| **Tier 2 — Warn** | Surface clear caution signals | Deepfake investment, fake customer care, job/task/mule scams, predatory loan apps, tampered QR stickers, fake chatbots, pension impersonation |
+| **Tier 3 — Interrupt / Recover** | Break active social-engineering loops & guide recovery | Digital arrest, voice-clone impersonation, screen-share + OTP theft, sextortion, SIM swap, fake courier |
+| **Tier 4 — Out of Scope** | Explicitly excluded | Prompt injection in other AI, child safety/gaming/betting, on-chain crypto drainers |
+
+## 8. Requirements
+
+### Functional Requirements
+
+- Parse untrusted inputs (text, screenshots, QR/UPI, URLs, APKs) in isolated parsers.
+- Construct a local claim-evidence graph linking extracted claims to technical/official evidence.
+- Evaluate deterministic contradiction rules (`C1`–`C6`) and India invariants before any ML scoring.
+- Render clear, actionable verdicts from the four-state taxonomy with plain-language explanations.
+- Provide Golden-Hour `1930` recovery guidance when a user reports an active or recent loss.
+
+### Non-Functional Requirements
+
+- **Privacy:** Local-first; zero server storage of user content; only non-critical functional data may be stored.
+- **Determinism:** Deterministic rules decide verdicts; ML supports and never overrides structural contradictions; no LLM verdicts.
+- **Safety:** Isolated parsing for all untrusted inputs; no on-device WebView detonation; no PDF uploads.
+- **Reliability:** Low false-positive rate validated against hard-negative benchmarks and real OEM Android devices.
+- **Cadence:** No fixed timeline; quality and verification take precedence over speed.
+
+## 9. Open Research Tasks (Tasks 17–21)
+
+Owned by **Kirtan Maniar** (`@kirtanmaniar06-hub`):
+
+| ID | Task | Purpose |
+| :--- | :--- | :--- |
+| **17** | Alert alternatives | Evaluate notification/overlay alert mechanisms (including companion-card candidate) |
+| **18** | Sideload / Play Protect test | Test Google Play Protect behaviour on sideloaded APKs, especially notification-access APKs |
+| **19** | Dataset existence / build | Survey existing scam/legitimate datasets and plan dataset construction |
+| **20** | Play policy audit | Audit Google Play policy constraints for SMS, call, accessibility, and notification permissions |
+| **21** | Dataset ethics | Define ethical collection, consent, PII scrubbing, and retention boundaries for datasets |
+
+## 10. Roles (TBD)
+
+- **Kirtan Maniar:** Owns open research tasks 17–21 and repository review/ownership.
+- **Dev Jaiswal:** Collaborator.
+- Detailed engineering, security, ML, and UI/UX ownership splits beyond tasks 17–21 are **TBD** and will be agreed per feature/PR.
+
+## 11. Success Criteria
+
+- Accurate detection of Tier 1–3 claim-versus-evidence contradictions with zero `"Safe"` false assurances.
+- Zero server storage of user content verified across all v1 features.
+- Deterministic rule engine and parsers covered by unit and property-based tests.
+- Hard-negative benchmark and OEM matrix evaluation completed before release.
+- Clean, auditable codebase suitable as a resume-grade cybersecurity project.

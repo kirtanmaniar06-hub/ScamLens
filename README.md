@@ -1,1 +1,47 @@
 # ScamLens
+
+> **Note:** *ScamLens* is a temporary working name. The project is currently **closed source** and in the **research and design phase**, developed feature-by-feature via pull requests.
+
+ScamLens is an **India-first Android cybersecurity project** built for a general audience. Its core idea is **claim-versus-evidence checking**: comparing what a message, call, link, or QR code *claims* against what the underlying technical and official *evidence* actually does—and warning the user before they act or pay.
+
+## Example: Refund Claim vs. QR Evidence
+
+- **Claim:** A message or caller tells the user a refund is being sent and asks them to scan a QR code to receive it.
+- **Evidence:** Parsing the UPI QR payload reveals a payment debit/collect or AutoPay mandate request *from* the user's account, not an incoming credit.
+- **Outcome:** ScamLens flags a **High Risk Contradiction** and warns the user before payment.
+
+## Core Principles
+
+- **Claim vs. Evidence:** Verdicts are grounded in structural contradictions between surface claims and verifiable technical/official evidence.
+- **Verdict Discipline:** Every analysis outputs one of four verdicts:
+  - `High Risk Contradiction`
+  - `Caution — Verify`
+  - `Verified Official Match`
+  - `Insufficient Evidence`
+  ScamLens **never** outputs `"Safe"` based on the absence of evidence.
+- **Local-First & Zero Content Storage:** Processing happens on-device by default with zero server storage of user content. Only non-critical functional data may be stored.
+- **Deterministic Rules First:** Deterministic rules decide verdicts. Machine learning supports analysis but never overrides structural contradictions. No LLM verdicts.
+- **India Invariants:** Built around Indian telecom and financial rails, including TRAI DLT sender suffixes (`-P`, `-S`, `-T`, `-G`), RBI `.bank.in`, TRAI `1600`-series, UPI direction/mandate rules, and `1930` Golden-Hour recovery.
+
+## Status
+
+- **Current Phase:** Research & design (Phase 0), followed by feature-by-feature PRs.
+- **Timeline:** No fixed timeline. Built as a resume-grade cybersecurity engineering project; product/SaaS only if it proves itself.
+
+## Documentation
+
+- [Product Requirements Document (PRD)](docs/PRD.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Contributing Guide](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
+
+## Distribution
+
+- **Now:** Website + Android APK (closed source for now).
+- **Later:** Browser extension after v1, followed by iOS.
+
+## Team
+
+- **Dev Jaiswal** (`@cynox-66`) — Collaborator
+- **Kirtan Maniar** (`@kirtanmaniar06-hub`) — Owner / Maintainer
