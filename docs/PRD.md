@@ -45,7 +45,7 @@ ScamLens explicitly does **not** claim or attempt to provide:
 2. **QR + UPI Analyzer (incl. Mandate):** Parse UPI URIs, direction (pay vs. collect), and AutoPay mandate parameters before payment.
 3. **Link Scanner:** Inspect URLs against official domain invariants (e.g., `.bank.in`) and optional opt-in checks.
 4. **APK Checker + Installed Audit:** Static inspection of APK files and audit of installed apps for high-risk permissions/sideloads.
-5. **Notification Alert System:** Timely warnings on incoming notifications *(pending Research Task 17)*.
+5. **Notification Alert System:** Use [three alert modes](ALERT-SYSTEM.md) after opt-in. **Monitor** keeps findings in the app. **Warning** (default) posts a separate ScamLens card. **Protection** adds a prominent high-risk warning and a user-confirmed option to dismiss one eligible original notification. No automatic replacement. Manual checks remain available without notification access.
 6. **Call Screening + Panic Mode:** Screen suspicious calls (e.g., non-`1600` institutional claims) and provide an immediate panic mode to interrupt active coercion.
 7. **SMS Guard:** Validate SMS claims against TRAI DLT sender suffixes (`-P`, `-S`, `-T`, `-G`) and official patterns.
 8. **Screen-Share Shield:** Detect active screen-sharing during sensitive banking/OTP flows and warn the user.
@@ -96,7 +96,7 @@ Owned by **Kirtan Maniar** (`@kirtanmaniar06-hub`):
 
 | ID | Task | Purpose |
 | :--- | :--- | :--- |
-| **17** | Alert alternatives | Evaluate notification/overlay alert mechanisms (including companion-card candidate) |
+| **17** | Alert alternatives | Selected [three modes](ALERT-SYSTEM.md) with companion warnings by default |
 | **18** | Sideload / Play Protect test | Test Google Play Protect behaviour on sideloaded APKs, especially notification-access APKs |
 | **19** | Dataset existence / build | Survey existing scam/legitimate datasets and plan dataset construction |
 | **20** | Play policy audit | Audit Google Play policy constraints for SMS, call, accessibility, and notification permissions |

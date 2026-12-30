@@ -20,9 +20,12 @@
 | 16 | Resume-grade project; product/SaaS only if it proves itself | Locked |
 | 17-21 | Research tasks owned by Kirtan | In progress |
 
+## Task 17 decision
+
+Use [Monitor, Warning and Protection](ALERT-SYSTEM.md). Warning is the default after opt-in. Protection requires confirmation for each eligible dismissal. Automatic replacement is excluded from v1.
+
 ## Open decisions
 - Final name + domain
-- Alert system design (task 17 outcome)
 - Dataset source/licence (tasks 19/21)
 - Licence if open-sourced later (Apache-2.0 recommended in research)
 - Repo visibility: public vs private vs closed-source contradiction

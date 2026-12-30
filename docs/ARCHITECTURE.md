@@ -51,11 +51,11 @@ ScamLens encodes India-specific telecom, banking, and payment invariants as firs
 | **C5** | Process Impossibility | Claim demands impossible or prohibited official workflows (e.g., "digital arrest", OTP/PIN entry, or screen-sharing for support/verification). |
 | **C6** | Artifact-Type Contradiction | Surface claim presents an artifact as a document/invoice/challan/invite, while the payload is an executable APK or malicious action trigger. |
 
-## 4. Alert System (Pending Research Task 17)
+## 4. Alert System
 
-- The real-time notification/alert delivery mechanism is **gated by Research Task 17** (owned by Kirtan Maniar).
-- **Companion-card candidate:** A non-intrusive companion-card UI pattern is a primary candidate to surface claim-vs-evidence warnings without brittle or policy-risky system overlays.
-- Final design will be locked only after Tasks 17, 18, and 20 conclude.
+The [three-mode alert design](ALERT-SYSTEM.md) separates deterministic verdicts from presentation. Monitor keeps findings in-app, Warning adds a companion notification by default, and Protection offers user-confirmed dismissal for individual high-risk items. The original stays visible until an explicit action. No overlay or automatic replacement is required.
+
+Tasks 18 and 20 govern device and policy validation before rollout.
 
 ## 5. Sandbox Tiers
 
