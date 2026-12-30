@@ -30,11 +30,24 @@ ScamLens is an **India-first Android cybersecurity project** built for a general
 
 ## Documentation
 
+### Core Docs
 - [Product Requirements Document (PRD)](docs/PRD.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Contributing Guide](CONTRIBUTING.md)
 - [Security Policy](SECURITY.md)
+
+### Detailed Research & Specifications
+- [Research Index](docs/RESEARCH-INDEX.md)
+- [Decisions Log](docs/DECISIONS.md)
+- [Exact Feature Specifications](docs/FEATURE-SPECS.md)
+- [Scam Catalogue & Case Studies](docs/SCAM-CATALOGUE.md)
+- [Out-of-the-Box Feature Ideas](docs/FEATURE-IDEAS.md)
+- [Browser Extension Companion](docs/BROWSER-EXTENSION.md)
+- [Tools & GitHub Repos](docs/TOOLS-AND-REPOS.md)
+- [Security & Threat Model](docs/SECURITY-THREAT-MODEL.md)
+- [Evaluation & Dataset Spec](docs/EVALUATION-DATASET.md)
+- [Distribution](docs/DISTRIBUTION.md)
 
 ## Distribution
 

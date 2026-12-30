@@ -44,12 +44,12 @@ ScamLens encodes India-specific telecom, banking, and payment invariants as firs
 
 | Rule ID | Name | Contradiction Pattern |
 | :--- | :--- | :--- |
-| **C1** | Payment Direction Contradiction | Claim promises an incoming credit/refund, while UPI/QR evidence initiates an outgoing debit or collect request. |
-| **C2** | Mandate / AutoPay Contradiction | Claim implies a one-time or zero-cost verification, while UPI parameters encode a recurring AutoPay mandate. |
-| **C3** | Sender / Identity Contradiction | Claim asserts an official bank, government, or regulated entity, while SMS/call evidence violates TRAI DLT (`-P`/`-S`/`-T`/`-G`) or `1600`-series invariants. |
-| **C4** | Domain / Link Contradiction | Claim references an official banking or government portal, while link evidence does not match `.bank.in` or verified official domains. |
-| **C5** | Channel / Capability Escalation | Claim asks for routine support/verification, while payload triggers APK sideloading, MMI call-forwarding codes, or screen-share + OTP exposure. |
-| **C6** | Hidden / Obfuscated Instruction Contradiction | Visible surface text contradicts hidden/zero-width characters, obfuscated metadata, or embedded payload instructions. |
+| **C1** | Channel Mismatch | Claim asserts an official bank, government, or regulated entity, while SMS/call evidence violates TRAI DLT (`-P`/`-S`/`-T`/`-G`) or `1600`-series invariants (e.g., bank message from a 10-digit personal number). |
+| **C2** | Domain Sovereignty Mismatch | Claim references an official banking or government portal, while link evidence does not match `.bank.in`, `.gov.in`/`.nic.in`, or verified official domains. |
+| **C3** | Payment-Direction Inversion | Claim promises an incoming credit/refund/prize, while UPI/QR evidence initiates an outgoing debit or collect request. |
+| **C4** | Hidden Mandate Escalation | Claim implies a one-time or zero-cost action, while UPI parameters encode a recurring AutoPay mandate. |
+| **C5** | Process Impossibility | Claim demands impossible or prohibited official workflows (e.g., "digital arrest", OTP/PIN entry, or screen-sharing for support/verification). |
+| **C6** | Artifact-Type Contradiction | Surface claim presents an artifact as a document/invoice/challan/invite, while the payload is an executable APK or malicious action trigger. |
 
 ## 4. Alert System (Pending Research Task 17)
 
