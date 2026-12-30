@@ -56,5 +56,5 @@ ScamLens is an **India-first Android cybersecurity project** built for a general
 
 ## Team
 
-- **Dev Jaiswal** (`@cynox-66`) — Collaborator
-- **Kirtan Maniar** (`@kirtanmaniar06-hub`) — Owner / Maintainer
+- **Dev Jaiswal** (`@cynox-66`) — building/platform lead
+- **Kirtan Maniar** (`@kirtanmaniar06-hub`) — cybersecurity lead
