@@ -90,6 +90,16 @@ ScamLens explicitly does **not** claim or attempt to provide:
 - **Reliability:** Low false-positive rate validated against hard-negative benchmarks and real OEM Android devices.
 - **Cadence:** No fixed timeline; quality and verification take precedence over speed.
 
+### Distribution and permission requirements
+
+- **Distribution.** Distribute the signed Android APK through the official ScamLens website for the India launch. Publish the APK checksum and signing certificate fingerprint. Google Play distribution is outside the current plan.
+- **Play Protect.** Keep device protections enabled. If a block appears incorrect after checking the exact build against Google's guidance and fixing any policy issues, use the official developer appeal process. Obtain clearance before sharing a binary externally. An appeal alone does not clear a blocked release.
+- **User choice.** Keep paste, share and manual file checks available when monitoring is disabled. Explain each sensitive capability before requesting it and respect refusal or revocation. Notification access and permission to post warnings are separate.
+- **Minimum access.** Justify each permission in its feature PR. Use targeted package queries for installed-app checks and the user-selected call screening role for eligible calls. Keep direct SMS and call-log permissions, broad package visibility, accessibility services and system overlays out of the v1 core. Never reconstruct an inbox or call history through another API.
+- **Private alerts.** Keep sensitive details off the lock screen and out of logs. Preserve the original notification by default. Never hide another app's notification without prior user consent.
+
+References: [Decision log](DECISIONS.md) · [Play Protect appeal process](https://github.com/kirtanmaniar06-hub/ScamLens/pull/30) · [Permission audit](https://github.com/kirtanmaniar06-hub/ScamLens/pull/31)
+
 ## 9. Open Research Tasks (Tasks 17–21)
 
 Owned by **Kirtan Maniar** (`@kirtanmaniar06-hub`):
