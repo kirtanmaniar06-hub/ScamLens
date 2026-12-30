@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScamLens — Claim-vs-Evidence Checking for Android (Temporary Name)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Temporary working name &middot; India-first &middot; Android</p>
+      <h1>ScamLens</h1>
+      <p class="tagline">
+        Check what a message, call, link, or QR code <strong>claims</strong> against what its technical and official <strong>evidence</strong> actually does — locally, before you pay.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section aria-labelledby="example-heading">
+      <h2 id="example-heading">Example: Refund Claim vs. QR Evidence</h2>
+      <div class="card">
+        <p><strong>Claim:</strong> A message or caller tells you a refund is being sent and asks you to scan a QR code to receive it.</p>
+        <p><strong>Evidence:</strong> Parsing the UPI QR payload reveals a payment debit/collect or AutoPay mandate request <em>from</em> your account, not an incoming credit.</p>
+        <p><strong>Outcome:</strong> ScamLens flags a <strong>High Risk Contradiction</strong> and warns you before payment.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="verdicts-heading">
+      <h2 id="verdicts-heading">Four-State Verdict Taxonomy</h2>
+      <p>ScamLens never outputs &ldquo;Safe&rdquo; from the absence of evidence. Deterministic rules decide verdicts; ML supports and never overrides structural contradictions; no LLM verdicts.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Verdict</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="badge high-risk">High Risk Contradiction</td>
+              <td>Hard structural mismatch between claim and evidence (e.g., refund claim vs. debit QR, official bank claim vs. non-<code>.bank.in</code> / invalid DLT).</td>
+            </tr>
+            <tr>
+              <td class="badge caution">Caution &mdash; Verify</td>
+              <td>Suspicious signals or partial mismatch without definitive contradiction; verify via an official channel before acting.</td>
+            </tr>
+            <tr>
+              <td class="badge verified">Verified Official Match</td>
+              <td>Sender, domain, or entity matches verified official invariants (e.g., <code>.bank.in</code>, TRAI <code>1600</code>-series, valid DLT header) with zero contradictions.</td>
+            </tr>
+            <tr>
+              <td class="badge insufficient">Insufficient Evidence</td>
+              <td>Not enough verifiable data to confirm or refute. Never reported as &ldquo;Safe&rdquo;.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Privacy Stance</h2>
+      <div class="card">
+        <p><strong>Local-first, zero server storage of user content.</strong> Messages, screenshots, QR payloads, call/SMS logs, and analysis histories are processed on-device and never stored on ScamLens servers. Only non-critical functional data may be stored.</p>
+        <p>This website uses zero JavaScript frameworks, zero third-party trackers, and zero analytics.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="non-claims-heading">
+      <h2 id="non-claims-heading">Non-Goals &amp; Non-Claims</h2>
+      <ul class="non-claims">
+        <li><strong>No live deepfake certainty:</strong> Deepfake analysis is abstention-first and never presented as definitive proof.</li>
+        <li><strong>No prompt-injection prevention in other AI:</strong> Securing third-party AI assistants or chatbots against prompt injection is out of scope.</li>
+        <li><strong>No on-chain drainer simulation:</strong> Web3/crypto transaction simulation and on-chain drainer analysis are out of scope.</li>
+        <li><strong>No guaranteed recovery:</strong> Golden-Hour workflows assist with rapid reporting (e.g., <code>1930</code>), but cannot guarantee fund recovery.</li>
+        <li><strong>No &ldquo;Safe&rdquo; verdict:</strong> Absence of evidence never produces a &ldquo;Safe&rdquo; label.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="download-heading">
+      <h2 id="download-heading">Android APK Download (Placeholder)</h2>
+      <div class="card placeholder">
+        <p><strong>No public APK release is published yet.</strong> ScamLens is currently in early development (Phase 0/1 foundations).</p>
+        <p><em>Download link will be published here after Phase 1/2 builds and Research Task 18 (Play Protect / sideload test) complete.</em></p>
+        <dl class="verify-list">
+          <dt>APK SHA-256 Checksum</dt>
+          <dd><code>PLACEHOLDER — published with first release</code></dd>
+          <dt>Signing Certificate Fingerprint (SHA-256)</dt>
+          <dd><code>PLACEHOLDER — published with first release</code></dd>
+        </dl>
+      </div>
+
+      <h3>Install &amp; Verification Guidance</h3>
+      <ul>
+        <li>Only download APKs from this official page once releases are published.</li>
+        <li>Always compare the downloaded file&rsquo;s <code>SHA-256</code> hash and signing certificate fingerprint against the values published above.</li>
+        <li><strong>Never disable Google Play Protect</strong> to install an APK. If Play Protect warns about or blocks an app, stop and verify why before proceeding.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>ScamLens (temporary name) &middot; Closed source for now &middot; Built by Dev Jaiswal and Kirtan Maniar.</p>
+    </div>
+  </footer>
+</body>
+</html>
