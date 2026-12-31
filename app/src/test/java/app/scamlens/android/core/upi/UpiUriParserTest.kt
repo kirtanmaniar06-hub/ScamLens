@@ -116,14 +116,14 @@ class UpiUriParserTest {
             "upi://pay" to UpiParseError.MISSING_PAYEE_VPA,
             "upi://pay?am=100" to UpiParseError.MISSING_PAYEE_VPA,
             "upi://pay?pa=invalid-vpa" to UpiParseError.INVALID_PAYEE_VPA,
-            "upi://pay?pa=a@bb&am=-10" to UpiParseError.INVALID_AMOUNT,
-            "upi://pay?pa=a@bb&am=0" to UpiParseError.INVALID_AMOUNT,
-            "upi://pay?pa=a@bb&am=10.123" to UpiParseError.INVALID_AMOUNT,
-            "upi://pay?pa=a@bb&cu=USD" to UpiParseError.INVALID_CURRENCY,
-            "upi://pay?pa=a@bb&tn=%ZZ" to UpiParseError.INVALID_PERCENT_ENCODING,
-            "upi://pay?pa=a@bb#hidden" to UpiParseError.MALFORMED_URI,
-            "upi://mandate?pa=a@bb&recur=FOREVER" to UpiParseError.INVALID_MANDATE_PARAMS,
-            "upi://mandate?pa=a@bb&rev=MAYBE" to UpiParseError.INVALID_MANDATE_PARAMS,
+            "upi://pay?pa=aa@bb&am=-10" to UpiParseError.INVALID_AMOUNT,
+            "upi://pay?pa=aa@bb&am=0" to UpiParseError.INVALID_AMOUNT,
+            "upi://pay?pa=aa@bb&am=10.123" to UpiParseError.INVALID_AMOUNT,
+            "upi://pay?pa=aa@bb&cu=USD" to UpiParseError.INVALID_CURRENCY,
+            "upi://pay?pa=aa@bb&tn=%ZZ" to UpiParseError.INVALID_PERCENT_ENCODING,
+            "upi://pay?pa=aa@bb#hidden" to UpiParseError.MALFORMED_URI,
+            "upi://mandate?pa=aa@bb&recur=FOREVER" to UpiParseError.INVALID_MANDATE_PARAMS,
+            "upi://mandate?pa=aa@bb&rev=MAYBE" to UpiParseError.INVALID_MANDATE_PARAMS,
         )
 
         for ((input, expectedError) in cases) {

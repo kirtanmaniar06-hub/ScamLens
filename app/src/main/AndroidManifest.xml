@@ -9,6 +9,8 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.ScamLens">
+        <service android:name=".core.sandbox.ParserService"
+            android:exported="false" android:isolatedProcess="true" />
         <activity
             android:name=".MainActivity"
             android:exported="true">
