@@ -32,9 +32,9 @@ ScamLens explicitly does **not** claim or attempt to provide:
 
 | Verdict | Meaning | When Used |
 | :--- | :--- | :--- |
-| `High Risk Contradiction` | Hard structural mismatch between claim and evidence | A deterministic rule (e.g., refund claim vs. debit QR, official bank claim vs. non-`.bank.in`/invalid DLT) fires |
+| `High Risk Contradiction` | Hard structural mismatch between claim and evidence | A linked refund QR requests payment, or a file presented as a PDF is confirmed to be an APK |
 | `Caution — Verify` | Suspicious signals or partial mismatch without definitive contradiction | Behavioural/ML risk signals, unverified urgency, or ambiguous metadata requiring manual verification |
-| `Verified Official Match` | Claim matches verified official invariants | Sender/domain/entity matches verified official registries (e.g., `.bank.in`, TRAI `1600`-series, valid DLT header) with no contradictions |
+| `Verified Official Match` | Claim matches verified official invariants | Current authoritative evidence binds the claimed entity to the inspected channel or destination. No unresolved material warning or contradiction remains |
 | `Insufficient Evidence` | Not enough verifiable data to confirm or refute | Input lacks inspectable evidence; **never** reported as `"Safe"` |
 
 ## 6. Scope & Features
@@ -78,7 +78,11 @@ ScamLens explicitly does **not** claim or attempt to provide:
 
 - Parse untrusted inputs (text, screenshots, QR/UPI, URLs, APKs) in isolated parsers.
 - Construct a local claim-evidence graph linking extracted claims to technical/official evidence.
-- Evaluate deterministic contradiction rules (`C1`–`C6`) and India invariants before any ML scoring.
+- Evaluate deterministic contradiction rules (`C1`–`C6`) and India invariants before any ML scoring. Follow the [C1–C6 decision specification](RULE-SPECIFICATIONS.md).
+- Prioritise C3 (incoming money versus payment) and C4 (undisclosed recurrence). Support English, Hindi and Hinglish, including negation and explicit renewal disclosures. Preserve the original UPI action and parsed mandate fields separately. Neither a mandate marker nor an authentication amount proves recurring debits.
+- Bind each claim to the action it describes. A sender prefix, domain suffix, filename or keyword alone cannot establish fraud or official identity. Missing evidence never proves a match.
+- Skip authentication secrets before analysis. Correlate only consented, observable events within a short-lived local case. Behaviour and ML can prompt verification but cannot establish a contradiction or verify identity.
+- Explain the promise, observed request, likely consequence and safer next step. Never imply that opening a QR completed a payment.
 - Render clear, actionable verdicts from the four-state taxonomy with plain-language explanations.
 - Provide Golden-Hour `1930` recovery guidance when a user reports an active or recent loss.
 
