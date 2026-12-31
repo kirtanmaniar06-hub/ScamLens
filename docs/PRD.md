@@ -128,6 +128,7 @@ Features are built interleaved in pairs so both founders ship in parallel:
 
 - Accurate detection of Tier 1–3 claim-versus-evidence contradictions with zero `"Safe"` false assurances.
 - Zero server storage of user content verified across all v1 features.
+- Every pull request must pass the [permission and privacy audit](PRIVACY-CI.md) before merge (#21). Verify merged Android manifests, exported components, backup exclusions, resolved dependencies and secret scanning. Fail on unapproved permissions, analytics or network SDKs, policy violations or missing audit inputs. Report actionable findings without revealing credentials or user content. Runtime privacy checks remain a separate release requirement.
 - Deterministic rule engine and parsers covered by unit and property-based tests.
 - Hard-negative benchmark and OEM matrix evaluation completed before release.
 - Clean, auditable codebase suitable as a resume-grade cybersecurity project.
