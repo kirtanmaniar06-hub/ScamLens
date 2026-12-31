@@ -90,6 +90,16 @@ ScamLens explicitly does **not** claim or attempt to provide:
 - **Reliability:** Low false-positive rate validated against hard-negative benchmarks and real OEM Android devices.
 - **Cadence:** No fixed timeline; quality and verification take precedence over speed.
 
+### On-device parser isolation (issue #19)
+
+**Agreed design.** ScamLens must parse untrusted payloads locally in a non-exported Android bound service with `android:isolatedProcess="true"`. The service performs offline static analysis. It must never install or run a submitted APK, open a destination, upload the input or fall back to parsing in the main app. The first integration covers UPI URI text, including previously decoded QR payloads. Image decoding and other format adapters are separate deliverables.
+
+The app must limit requests before dispatch. The service must independently enforce input, output, processing-time and archive-expansion limits. Accept only bounded, validated evidence tied to the active request. Keep claim comparison and user-facing verdicts in the main app. Do not log raw input or retain files after analysis.
+
+On timeout, service death, unsupported input or failed validation, mark that evidence unavailable and preserve any independently established warning. Where the remaining evidence cannot support a decision, show **Insufficient Evidence** and explain which check could not finish. Never infer safety from a failed check.
+
+**Acceptance.** Demonstrate isolation, limit enforcement, recovery after a failed job, successful offline UPI parsing and unchanged C3/C4 outcomes on emulator and physical Android hardware. Implementation and device verification remain pending.
+
 ## 9. Open Research Tasks (Tasks 17–21)
 
 Owned by **Kirtan Maniar** (`@kirtanmaniar06-hub`):
