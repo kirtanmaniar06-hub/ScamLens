@@ -1,0 +1,7 @@
+{
+  "permissions": [],
+  "exports": {"app.scamlens.android.MainActivity": ""},
+  "services": {},
+  "dependencies": [],
+  "baseline": "Pending first merged debug and release graphs. Require owner review under #21 before adding coordinates."
+}
