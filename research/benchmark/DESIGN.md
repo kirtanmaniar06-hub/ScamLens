@@ -1,0 +1,8 @@
+# Issue 22 • Evaluation plan
+
+Python validates inputs, creates blinded requests and computes metrics. A JVM runner imports the same Kotlin rules as the Android app. No second copy of the detector. Use synthetic fixtures in development and CI. Keep real cases, labels, predictions and split manifests in restricted storage outside Git. Record dataset checksums, split, code revision and rule version.
+
+1. Development mode runs single cases. Regression mode compares the four expected verdicts on synthetic examples only. Record unsupported cases and missing evidence separately. Count translations as one campaign for splitting.
+2. Research mode requires rights clearance under #10, independent annotation and a frozen split. Aim for 70/15/15 with newest cases reserved for test. Disjoint campaigns, sender, domain, duplicate and translation groups take precedence. Target at least 60% hard negatives in the built benchmark. Reserve a second unseen-family evaluation. Never mix synthetic scores into research metrics.
+3. Freeze a false-alarm budget on validation data before testing. Primary alert means High Risk Contradiction. Report caution separately. Insufficient Evidence is abstention. Keep abstained scams in recall denominators. Report coverage, class-specific abstention, abstention on ambiguous cases, false official matches, hard-negative false alerts, precision and recall with counts. Exclude ambiguous labels from binary denominators. Report undefined metrics as null.
+4. Compare text, conventional rules, contradiction, behaviour and combined systems on the same eligible IDs as implementations become available. Report per-language and family results. Group confidence intervals by campaign. Measure battery, memory and latency on physical devices separately.
