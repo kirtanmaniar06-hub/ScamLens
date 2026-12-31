@@ -55,6 +55,9 @@ android {
 }
 
 dependencies {
+    implementation("androidx.work:work-runtime:2.10.0")
+    implementation("com.google.crypto.tink:tink-android:1.15.0")
+    testImplementation("org.json:json:20240303")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
