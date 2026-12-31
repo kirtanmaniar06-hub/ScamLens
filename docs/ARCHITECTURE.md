@@ -25,18 +25,17 @@ inputs
 3. **Isolated Parsers:** Untrusted inputs (UPI URIs, URLs, APKs, text/hidden instructions) are parsed in strict, isolated components with property-tested bounds.
 4. **Claim-Evidence Graph:** Normalizes extracted *claims* (e.g., "refund incoming", "official bank KYC") alongside *evidence* (e.g., UPI debit direction, sender suffix, domain, permission set) as structured nodes and edges.
 5. **Deterministic Rules (`C1`–`C6` + India Invariants):** Evaluates structural contradictions. If a structural contradiction fires, it decides the verdict.
-6. **Behaviour Signals:** Captures contextual risk indicators (e.g., active screen-share during OTP/banking, call forwarding/MMI state, urgency patterns).
+6. **Behaviour Signals:** Correlate related, consented events in temporary local state. Never infer cross-app actions from timing alone.
 7. **ML Support:** Provides supporting risk scores for ambiguous cases (e.g., Tier 2 warnings, abstention-first deepfake checks). **ML never overrides structural contradictions**, and **LLMs are never used to decide verdicts**.
 8. **Optional Hash-Prefix Reputation:** Privacy-preserving lookup using truncated hashes only when needed; never transmits raw user content.
 9. **Verdict:** Maps results strictly to `High Risk Contradiction`, `Caution — Verify`, `Verified Official Match`, or `Insufficient Evidence` (never `"Safe"`).
 
 ## 2. India Invariants
 
-ScamLens encodes India-specific telecom, banking, and payment invariants as first-class deterministic checks:
+Use [the decision specification](RULE-SPECIFICATIONS.md) to check which Indian rules apply to the entity, channel and date.
 
-- **TRAI DLT Sender Suffixes:** Commercial/institutional SMS headers must align with valid DLT suffixes (`-P` Promotional, `-S` Service, `-T` Transactional, `-G` Government).
-- **RBI `.bank.in`:** Official Indian banking web domains migrating to `.bank.in` are treated as authoritative anchors; mismatched domains claiming to be a bank trigger scrutiny or contradiction.
-- **TRAI `1600`-Series:** Service and transactional voice calls from regulated financial entities use the `1600`-series numbering plan.
+- **Sender identity:** Check SMS DLT headers separately from 1600-series voice numbering. A prefix or suffix alone cannot authenticate a sender.
+- **Official domains:** Check the actual host against current entity-specific records, including verified delegates. Treat unknown hosts as unverified.
 - **UPI Direction & Mandate Rules:** Distinguishes incoming credit claims from outgoing pay/collect requests and recurring AutoPay mandates (amount, frequency, payee VPA, intent parameters).
 - **`1930` Recovery:** Golden-Hour recovery workflows integrate the national cybercrime helpline `1930` and immediate bank-channel freeze steps.
 
@@ -44,12 +43,12 @@ ScamLens encodes India-specific telecom, banking, and payment invariants as firs
 
 | Rule ID | Name | Contradiction Pattern |
 | :--- | :--- | :--- |
-| **C1** | Channel Mismatch | Claim asserts an official bank, government, or regulated entity, while SMS/call evidence violates TRAI DLT (`-P`/`-S`/`-T`/`-G`) or `1600`-series invariants (e.g., bank message from a 10-digit personal number). |
-| **C2** | Domain Sovereignty Mismatch | Claim references an official banking or government portal, while link evidence does not match `.bank.in`, `.gov.in`/`.nic.in`, or verified official domains. |
-| **C3** | Payment-Direction Inversion | Claim promises an incoming credit/refund/prize, while UPI/QR evidence initiates an outgoing debit or collect request. |
-| **C4** | Hidden Mandate Escalation | Claim implies a one-time or zero-cost action, while UPI parameters encode a recurring AutoPay mandate. |
-| **C5** | Process Impossibility | Claim demands impossible or prohibited official workflows (e.g., "digital arrest", OTP/PIN entry, or screen-sharing for support/verification). |
-| **C6** | Artifact-Type Contradiction | Surface claim presents an artifact as a document/invoice/challan/invite, while the payload is an executable APK or malicious action trigger. |
+| **C1** | Channel Mismatch | Reliable channel identity conflicts with the claimed official sender under an applicable exclusive assignment. |
+| **C2** | Domain Sovereignty Mismatch | The claimed official destination is demonstrably controlled by an unrelated entity without delegation. |
+| **C3** | Payment-Direction Inversion | A promised incoming credit requires the user to authorise an outgoing payment or debit authority for that same action. |
+| **C4** | Hidden Mandate Escalation | A one-time or no-future-charge promise conflicts with a confirmed recurring debit mandate. |
+| **C5** | Process Impossibility | The sender demands an impossible official procedure or disclosure of a secret to another person. |
+| **C6** | Artifact-Type Contradiction | A claimed document is confirmed by isolated inspection to be an executable APK. |
 
 ## 4. Alert System (Pending Research Task 17)
 
