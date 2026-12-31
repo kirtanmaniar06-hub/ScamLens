@@ -66,6 +66,14 @@ ScamLens encodes India-specific telecom, banking, and payment invariants as firs
 | **Async** | Novel APK analysis | Asynchronous static/sandboxed analysis for previously unseen APKs |
 | **Never** | Prohibited | **Never** on-device WebView detonation, **never** PDF uploads, **never** LLM verdicts |
 
+### Phase 1 execution boundary (issue #19)
+
+The default tier runs entirely on Android. Bind explicitly to a non-exported isolated service. Send one bounded input per job using asynchronous Binder/AIDL. For streams, pass only a read-only descriptor to bounded bytes. Keep URI grants, content resolution, application state, rule evaluation and network access outside the service. The app must not decode or expand untrusted containers before isolation.
+
+Validate the returned schema, size and request ID before constructing evidence. Use independent client and worker deadlines, close descriptors on all paths and ignore stale callbacks. Release the binding on completion or failure. A client timeout alone does not prove the worker stopped. Verify worker termination and successful rebinding in instrumentation tests.
+
+The first adapter wraps `UpiUriParser.parse`. APK, PDF, URL and QR image adapters remain separate work. Other analysis tiers require their own decisions and cannot be invoked automatically on a local failure.
+
 ## 6. Data & Privacy
 
 - **Zero server storage of user content:** Messages, screenshots, QR payloads, call/SMS logs, and analysis histories are never stored on ScamLens servers.
