@@ -81,6 +81,8 @@ ScamLens explicitly does **not** claim or attempt to provide:
 - Evaluate deterministic contradiction rules (`C1`–`C6`) and India invariants before any ML scoring.
 - Render clear, actionable verdicts from the four-state taxonomy with plain-language explanations.
 - Provide Golden-Hour `1930` recovery guidance when a user reports an active or recent loss.
+- **Signed rule updates ([#20](https://github.com/kirtanmaniar06-hub/ScamLens/issues/20)).** Allow offline detection rules and India-specific registries to receive data-only updates independently of APK releases. Use the [signed update design](ARCHITECTURE.md#7-signed-updates--release-integrity). The Android client must verify the Ed25519 signature, trusted signer, schema, engine compatibility, freshness, version and each file's length and SHA-256 digest before activation. Never download executable rules or send user content for updates.
+- **Recovery and offline use.** Activate the complete verified bundle and its version atomically. Failed, interrupted or older updates must leave the accepted state intact. Continue offline structural checks. Expired or unverified registry entries cannot justify a Verified Official Match. Require tests for tampering, replay, key rotation, expiry, interrupted activation and offline recovery before release.
 
 ### Non-Functional Requirements
 
