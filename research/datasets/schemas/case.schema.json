@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScamLens Case Record (v0.1 / dataset3)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "source_id",
+    "campaign_id",
+    "channel",
+    "language",
+    "claim_summary",
+    "claimed_action",
+    "authenticity",
+    "review_status",
+    "primary_family",
+    "expected_verdict",
+    "evidence",
+    "missing_reason"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "case_id": { "type": "string" },
+    "source_id": { "type": "string" },
+    "source_record_id": { "type": ["string", "null"] },
+    "collection_period": { "type": ["string", "null"] },
+    "campaign_id": { "type": "string" },
+    "sender_group": { "type": ["string", "null"] },
+    "domain_group": { "type": ["string", "null"] },
+    "duplicate_group": { "type": ["string", "null"] },
+    "channel": { "type": "string" },
+    "language": { "type": "string" },
+    "code_switched": { "type": ["boolean", "string", "null"] },
+    "claim_summary": { "type": "string" },
+    "claimed_entity": { "type": ["string", "null"] },
+    "claimed_action": { "type": "string" },
+    "action_basis": { "type": ["string", "null"] },
+    "claimed_direction": { "type": ["string", "null"] },
+    "claimed_amount_inr": { "type": ["string", "number", "null"] },
+    "authenticity": { "type": "string" },
+    "licence_ref": { "type": ["string", "null"] },
+    "consent_ref": { "type": ["string", "null"] },
+    "collection_purpose": { "type": ["string", "null"] },
+    "raw_delete_by": { "type": ["string", "null"] },
+    "review_status": { "type": "string" },
+    "agreement_status": { "type": ["string", "null"] },
+    "ground_truth": {
+      "type": ["string", "null"],
+      "enum": [
+        "Confirmed Scam",
+        "Benign Transactional",
+        "Benign Promotional",
+        "Ambiguous-Insufficient Evidence",
+        null
+      ]
+    },
+    "label_basis": { "type": ["string", "null"] },
+    "is_hard_negative": { "type": ["boolean", "string", "null"] },
+    "hard_negative_reason": { "type": ["string", "null"] },
+    "primary_family": { "type": "string" },
+    "secondary_families": { "type": ["array", "string", "null"] },
+    "expected_rule_ids": { "type": ["array", "string", "null"] },
+    "expected_verdict": {
+      "type": "string",
+      "enum": [
+        "High Risk Contradiction",
+        "Caution — Verify",
+        "Verified Official Match",
+        "Insufficient Evidence"
+      ]
+    },
+    "split": { "type": ["string", "null"] },
+    "eligible_tasks": { "type": ["array", "string", "null"] },
+    "exclusion_reason": { "type": ["string", "null"] },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "evidence.schema.json" }
+    },
+    "missing_reason": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}

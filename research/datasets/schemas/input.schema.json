@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScamLens Blinded Evaluator Input (v0.1 / dataset3)",
+  "type": "object",
+  "required": ["case_id", "channel", "language", "message", "pair_basis"],
+  "properties": {
+    "case_id": { "type": "string" },
+    "channel": { "type": "string" },
+    "language": { "type": "string" },
+    "message": { "type": "string" },
+    "observation": { "type": ["string", "object", "null"] },
+    "artifact_ref": { "type": ["string", "null"] },
+    "pair_basis": { "type": "string" }
+  },
+  "not": {
+    "anyOf": [
+      { "required": ["expected_verdict"] },
+      { "required": ["expected_rule_ids"] },
+      { "required": ["ground_truth"] }
+    ]
+  },
+  "additionalProperties": false
+}

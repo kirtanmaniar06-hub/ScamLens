@@ -23,6 +23,10 @@
 8. [Evaluation & Dataset Spec](EVALUATION-DATASET.md) — Benchmark, hard negatives, splits, metrics, and ethics (`06-EVALUATION-DATASET.md`)
 9. [Distribution](DISTRIBUTION.md) — Website + APK vs Play Store facts, risks, and website requirements (`07-DISTRIBUTION.md`)
 
+### Dataset v0.1 (Development & Research Preparation)
+- [Dataset v0.1 README](../research/datasets/README.md) — `dataset3` snapshot mapping, inventory, source register, schemas, scripts, and governance templates
+- [Limitations & Deferred Work](../research/datasets/LIMITATIONS-AND-DEFERRED-WORK.md) — Prior C3/C4 regression gaps, deferred evidence/validation work, and future split rules
+
 ## External Research Links & Off-Repo Artefacts
 
 - **Gemini Scam Catalogue Report:** https://gemini.google.com/app/c64927bc886e2415

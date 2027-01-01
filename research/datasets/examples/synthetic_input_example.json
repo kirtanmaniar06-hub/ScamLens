@@ -1,0 +1,9 @@
+{
+  "case_id": "EX-SYNTH-0001",
+  "channel": "sms",
+  "language": "English",
+  "message": "Illustrative synthetic fixture: claims incoming INR 500 refund via linked QR.",
+  "observation": "upi://pay?pa=synthetic@example.invalid&am=500.00&cu=INR",
+  "artifact_ref": null,
+  "pair_basis": "same_synthetic_fixture"
+}

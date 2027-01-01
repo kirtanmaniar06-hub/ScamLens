@@ -1,0 +1,7 @@
+# Runtime dependencies for summarize_dataset3.py and prepare_messages.py:
+# None (Python 3.10+ standard library only).
+#
+# Optional historical prerequisite ONLY if running dataset3/08_validation_scripts/build_v3.py
+# against a separate private dataset2 checkout:
+# langid==1.1.6
+# numpy>=1.26,<2.0
