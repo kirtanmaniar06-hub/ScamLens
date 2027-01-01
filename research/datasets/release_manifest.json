@@ -1,0 +1,94 @@
+{
+  "release_label": "Dataset v0.1 — Development and research preparation",
+  "working_snapshot": "dataset3",
+  "schema_version": "0.3-working",
+  "status": "development_preparation_only",
+  "approved_real_pairs": 0,
+  "approved_hard_negatives": 0,
+  "benchmark_eligible_records": 0,
+  "counts": {
+    "messages": {
+      "indexed_total": 8894,
+      "working": 7284,
+      "historical_or_reported": 2416,
+      "mixed_or_inspired": 4868,
+      "held": 1434,
+      "suppressed_duplicates": 176
+    },
+    "holds_overlapping": {
+      "language_review": 1118,
+      "credentials": 240,
+      "short": 152,
+      "Bengali_script": 100,
+      "no_text": 19
+    },
+    "ml_baselines_separate_tasks": {
+      "url_lexical_rows": 235370,
+      "url_duplicates_excluded": 425,
+      "url_mixed_domains": 54,
+      "email_feature_rows": 17488,
+      "email_truncated_quarantined": 25,
+      "android_naticus_working": 7299,
+      "android_naticus_conflicts": 5624,
+      "android_naticus_duplicates": 16409,
+      "android_tuandromd_working": 658,
+      "android_tuandromd_conflicts": 83,
+      "android_tuandromd_duplicates": 3723,
+      "android_combined_vectors": 7957
+    },
+    "reference_registries": {
+      "trai_historical_headers_kept": 22947,
+      "trai_format_quarantined": 243,
+      "trai_duplicates_quarantined": 2,
+      "rbi_contact_hosts_kept": 205,
+      "rbi_verify_link_quarantined": 3,
+      "rbi_duplicates_quarantined": 1
+    },
+    "synthetic_fixtures": {
+      "cases": 180,
+      "scenarios": 60,
+      "languages": ["English", "Hindi", "Hinglish"],
+      "inert_qr_images": 17,
+      "official_match_controls": 2
+    },
+    "unverified_review_leads": {
+      "public_upi_candidate_groups": 8,
+      "institutional_qr_leads": 9,
+      "institutional_changed_page_hashes": ["AC19", "AC23"],
+      "institutional_amount_recorded": ["AC25"],
+      "incident_leads": 12,
+      "hard_negative_candidates_total": 255,
+      "hard_negative_candidates_available_for_review": 244,
+      "hard_negative_candidates_held": 11
+    },
+    "external_audit_report_separate": {
+      "records": 30,
+      "source_urls": 32,
+      "grades": { "A": 0, "B": 1, "C": 7, "D": 15, "E": 7 },
+      "overlap_with_dataset3": "unknown"
+    },
+    "prior_synthetic_regression_c3_c4": {
+      "rule_version": "pr23-e19cef53",
+      "revision": "c40ab95c6cfd810b6a702271cda73ebf365cd267",
+      "evaluated": 60,
+      "unsupported": 120,
+      "matched": 28,
+      "differed": 32,
+      "mismatches": {
+        "High Risk Contradiction -> Insufficient Evidence": 17,
+        "Caution — Verify -> Insufficient Evidence": 9,
+        "Insufficient Evidence -> High Risk Contradiction": 6
+      }
+    }
+  },
+  "permitted_checksums_sha256": {
+    "dataset3/02_claims_and_evidence/cases.jsonl": "f67b5d368aef2d548def4dda65973f8313b1e6cb14201a3fda562c6ec4aa59c5",
+    "dataset3/02_claims_and_evidence/inputs.jsonl": "80ed15e3ae4c722029f151e7c9af35c7e7e910054b2c4867d384772461ae147a",
+    "dataset3/09_audit_reports/counts.json": "a28aa242a3a8d851d947a5823a83afa53a4b4adc6cb2f41cc2d4ad1cbb4617d1"
+  },
+  "scripts": {
+    "summarize_dataset3.py": "0.1.0",
+    "prepare_messages.py": "0.1.0",
+    "historic_build_v3.py": "dataset3-reference-only (requires separate dataset2)"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScamLens Evidence Item (v0.1 / dataset3)",
+  "type": "object",
+  "required": ["evidence_id", "artifact_type", "pair_basis", "missing_reason"],
+  "properties": {
+    "case_id": { "type": "string" },
+    "evidence_id": { "type": "string" },
+    "artifact_type": { "type": "string" },
+    "artifact_ref": { "type": ["string", "null"] },
+    "pair_basis": { "type": "string" },
+    "pair_confidence": { "type": ["string", "null"] },
+    "sender_group": { "type": ["string", "null"] },
+    "domain_group": { "type": ["string", "null"] },
+    "payment_direction": { "type": ["string", "null"] },
+    "amount_inr": { "type": ["string", "number", "null"] },
+    "recipient_token": { "type": ["string", "null"] },
+    "mandate_terms": { "type": ["string", "object", "null"] },
+    "observed_fields": { "type": ["array", "string", "null"] },
+    "missing_fields": { "type": ["array", "string", "null"] },
+    "missing_reason": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ScamLens Safe Dataset Summary (v0.1)",
+  "type": "object",
+  "required": ["snapshot", "messages", "synthetic_cases", "leads", "ml_baselines", "reference_registries"],
+  "properties": {
+    "snapshot": { "type": "string" },
+    "messages": { "type": "object" },
+    "synthetic_cases": { "type": "object" },
+    "leads": { "type": "object" },
+    "ml_baselines": { "type": "object" },
+    "reference_registries": { "type": "object" }
+  },
+  "additionalProperties": true
+}

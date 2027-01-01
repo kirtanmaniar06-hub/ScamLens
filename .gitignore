@@ -221,3 +221,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ScamLens private datasets, raw inputs, archives, and predictions
+dataset2/
+dataset3/
+data/raw/
+data/private/
+data/intake/
+data/predictions/
+research/datasets/private/
+research/datasets/raw/
+research/datasets/exports/
+research/datasets/predictions/
+research/datasets/tmp/
+*.zip
+*.tar.gz
+*.7z
+ScamLens-Dataset-Review*
+ScamLens-Core*
+ScamLens-URLs*
+ScamLens-URL-Map*
+ScamLens-Review.html
+predictions.jsonl
+CHECKSUMS.sha256
+
