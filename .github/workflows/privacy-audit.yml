@@ -28,6 +28,24 @@ jobs:
         run: |
           export JAVA_HOME="$JAVA_HOME_17_X64"
           "$RUNNER_TEMP/gradle-8.11.1/bin/gradle" --no-daemon -I "$CHECKS/report.gradle" :app:privacyInventory :app:processDebugManifest :app:processReleaseManifest :app:lint
+      - name: Review merged permission and export names
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          def attr(node, key):
+              value = node.get('{http://schemas.android.com/apk/res/android}' + key, '')
+              return value if re.fullmatch(r'[A-Za-z0-9_.]{0,160}', value) else '[redacted]'
+          for path in Path('app/build/intermediates/merged_manifests').rglob('AndroidManifest.xml'):
+              root = ET.parse(path).getroot()
+              for node in root:
+                  if node.tag.startswith('uses-permission'):
+                      print('inventory', path.parts[4], attr(node, 'name'))
+              for node in root.find('application'):
+                  if attr(node, 'exported') == 'true':
+                      print('inventory', path.parts[4], attr(node, 'name'), attr(node, 'permission'))
+          PY
       - name: Check approved policy and regression fixtures
         run: |
           python3 -B -m unittest discover "$CHECKS"
