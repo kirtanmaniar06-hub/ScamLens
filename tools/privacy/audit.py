@@ -16,7 +16,14 @@ GUARDS = {
 }
 SECRET = re.compile(rb'-----BEGIN (?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[A-Z0-9]{16}|AIza[\w-]{35}|(?i:(?:api_key|password|auth_token)\s*[:=]\s*["\x27][^"\x27\s]{10,})')
 
-def inspect(manifest, backup, deps, policy):
+def inspect(manifest, backup, deps, policy, variant='release'):
+    if variant not in ('release', 'debug'):
+        raise ValueError('unknown variant')
+    allowed = set(policy['dependencies'])
+    exports = dict(policy['exports'])
+    if variant == 'debug':
+        allowed.update(policy['debug_dependencies'])
+        exports.update(policy['debug_exports'])
     errors = set()
     app = manifest.find('application')
     if app is None or manifest.tag != 'manifest':
@@ -33,7 +40,7 @@ def inspect(manifest, backup, deps, policy):
         errors.add('invalid backup file')
     for tag in ['cloud-backup','device-transfer']:
         rules = backup.findall(tag)
-        if len(rules)!=1 or {n.get('domain') for n in rules[0] if n.tag=='exclude' and n.get('path')=='.'} != DOMAINS:
+        if (len(rules) != 1 or len(rules[0]) != len(DOMAINS) or {n.get('domain') for n in rules[0] if n.tag=='exclude' and n.get('path')=='.'} != DOMAINS):
             errors.add('missing exclusions for '+tag)
     for node in app:
         name = node.get(ANDROID+'name','')
@@ -43,8 +50,10 @@ def inspect(manifest, backup, deps, policy):
             errors.add('tracking component')
         guard = node.get(ANDROID+'permission','')
         exported = node.get(ANDROID+'exported')
+        if exported not in (None, 'true', 'false'):
+            errors.add('unresolved export')
         if exported=='true' or (exported is None and node.find('intent-filter') is not None):
-            if policy['exports'].get(name)!=guard:
+            if exports.get(name)!=guard:
                 errors.add('unapproved export or changed guard')
         if node.tag=='service':
             if name.endswith('.ParserService') and (node.get(ANDROID+'isolatedProcess')!='true' or exported!='false'):
@@ -58,7 +67,7 @@ def inspect(manifest, backup, deps, policy):
     for dep in deps:
         if not re.fullmatch(r'[\w.-]+:[\w.-]+:[\w.+-]+',dep):
             errors.add('malformed dependency')
-        elif dep not in policy['dependencies']:
+        elif dep not in allowed:
             category = ('analytics' if re.search('analytics|mixpanel|appsflyer|crashlytics',dep,re.I)
                         else 'network' if re.search('okhttp|ktor|retrofit|volley|cronet',dep,re.I) else 'dependency')
             errors.add('unapproved '+category+' '+dep)
@@ -82,7 +91,7 @@ def run():
         if resources!=[Path('app/src/main/res/xml/private_data.xml')]:
             raise ValueError('missing or overridden backup XML')
         deps=(Path('app/build/privacy')/(variant+'.txt')).read_text().splitlines()
-        issues=inspect(ET.parse(paths[0]).getroot(),ET.parse(resources[0]).getroot(),deps,policy)
+        issues=inspect(ET.parse(paths[0]).getroot(),ET.parse(resources[0]).getroot(),deps,policy,variant)
         errors.update(variant+' '+msg for msg in issues)
     for item in sorted(errors):
         print('privacy-audit:',item)
