@@ -15,7 +15,7 @@ fun main() {
         val claim = Claim(decode(text))
         val start = System.nanoTime()
         val parsed = if (uri.isEmpty()) null else UpiUriParser.parse(uri)
-        val evidence = listOfNotNull((parsed as? UpiParseResult.Success)?.evidence)
+        val evidence = listOfNotNull(parsed?.evaluationEvidence())
         val result = engine.evaluate(claim,evidence)
         val elapsed = System.nanoTime() - start
         val status = when(parsed) {
