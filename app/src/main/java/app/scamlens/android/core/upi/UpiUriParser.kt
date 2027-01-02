@@ -243,14 +243,8 @@ object UpiUriParser {
             null
         }
 
-        val effectiveDirection = if (mandateParams != null && direction == PaymentDirection.OUTGOING_DEBIT) {
-            PaymentDirection.MANDATE_AUTOPAY
-        } else {
-            direction
-        }
-
         val payload = UpiPayload(
-            direction = effectiveDirection,
+            direction = direction,
             payeeVpa = rawPa,
             payeeName = params["pn"]?.trim()?.takeIf { it.isNotEmpty() },
             amount = amount,
@@ -264,10 +258,13 @@ object UpiUriParser {
         )
 
         val evidence = Evidence(
-            paymentDirection = effectiveDirection,
+            paymentDirection = direction,
             amountInr = amount,
             recipient = rawPa,
             mandate = mandateParams?.toSummary(),
+            recurringMandate = if (direction == PaymentDirection.MANDATE_AUTOPAY) {
+                mandateParams?.recurrence?.let { mandateParams.isRecurring() }
+            } else null,
             artifactType = ArtifactType.QR_UPI,
         )
 

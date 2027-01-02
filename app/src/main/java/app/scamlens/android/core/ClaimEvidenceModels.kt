@@ -60,6 +60,8 @@ data class Evidence(
     val mandate: String? = null,
     val artifactType: ArtifactType? = null,
     val signals: List<EvaluationSignal> = emptyList(),
+    // Null when recurrence is absent or the action cannot establish a mandate.
+    val recurringMandate: Boolean? = null,
 )
 
 /**

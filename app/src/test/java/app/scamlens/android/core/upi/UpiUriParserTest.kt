@@ -115,15 +115,16 @@ class UpiUriParserTest {
             "upi://transfer?pa=a@b" to UpiParseError.UNSUPPORTED_SCHEME_OR_HOST,
             "upi://pay" to UpiParseError.MISSING_PAYEE_VPA,
             "upi://pay?am=100" to UpiParseError.MISSING_PAYEE_VPA,
+            "upi://pay?pa=a@bb" to UpiParseError.INVALID_PAYEE_VPA,
             "upi://pay?pa=invalid-vpa" to UpiParseError.INVALID_PAYEE_VPA,
-            "upi://pay?pa=a@bb&am=-10" to UpiParseError.INVALID_AMOUNT,
-            "upi://pay?pa=a@bb&am=0" to UpiParseError.INVALID_AMOUNT,
-            "upi://pay?pa=a@bb&am=10.123" to UpiParseError.INVALID_AMOUNT,
-            "upi://pay?pa=a@bb&cu=USD" to UpiParseError.INVALID_CURRENCY,
-            "upi://pay?pa=a@bb&tn=%ZZ" to UpiParseError.INVALID_PERCENT_ENCODING,
-            "upi://pay?pa=a@bb#hidden" to UpiParseError.MALFORMED_URI,
-            "upi://mandate?pa=a@bb&recur=FOREVER" to UpiParseError.INVALID_MANDATE_PARAMS,
-            "upi://mandate?pa=a@bb&rev=MAYBE" to UpiParseError.INVALID_MANDATE_PARAMS,
+            "upi://pay?pa=aa@bb&am=-10" to UpiParseError.INVALID_AMOUNT,
+            "upi://pay?pa=aa@bb&am=0" to UpiParseError.INVALID_AMOUNT,
+            "upi://pay?pa=aa@bb&am=10.123" to UpiParseError.INVALID_AMOUNT,
+            "upi://pay?pa=aa@bb&cu=USD" to UpiParseError.INVALID_CURRENCY,
+            "upi://pay?pa=aa@bb&tn=%ZZ" to UpiParseError.INVALID_PERCENT_ENCODING,
+            "upi://pay?pa=aa@bb#hidden" to UpiParseError.MALFORMED_URI,
+            "upi://mandate?pa=aa@bb&recur=FOREVER" to UpiParseError.INVALID_MANDATE_PARAMS,
+            "upi://mandate?pa=aa@bb&rev=MAYBE" to UpiParseError.INVALID_MANDATE_PARAMS,
         )
 
         for ((input, expectedError) in cases) {
@@ -151,5 +152,52 @@ class UpiUriParserTest {
             val result = UpiUriParser.parse(prefix + body)
             assertTrue(result is UpiParseResult.Success || result is UpiParseResult.Failure)
         }
+    }
+
+    private fun verdict(message: String, action: String, suffix: String = ""): Verdict {
+        val parsed = UpiUriParser.parse("upi://$action?pa=demo@invalid$suffix")
+        val engine = VerdictEvaluator(listOf(C3PaymentDirectionRule(), C4HiddenMandateRule()))
+        return engine.evaluate(Claim(message), listOfNotNull(parsed.evaluationEvidence())).verdict
+    }
+
+    @Test
+    fun distinguishInstructionsFromAdviceAndPromotions() {
+        for (message in listOf("पैसे पाने के लिए स्कैन करें", "Approve to collect your refund",
+            "Paise lene ke liye scan karein")) {
+            assertEquals(message, Verdict.HighRiskContradiction, verdict(message, "pay"))
+        }
+        for (message in listOf("पैसे पाने के लिए स्कैन न करें", "Never scan to receive money",
+            "Scan for your ₹70 bill", "Scan to get ₹40 off", "Scan to get a receipt",
+            "Pay today, receive cashback later", "Refund nahi hai", "Scan to receive a credit card")) {
+            assertEquals(message, Verdict.InsufficientEvidence, verdict(message, "pay"))
+        }
+    }
+
+    @Test
+    fun requireConfirmedRecurrenceAndAnUndisclosedFutureCharge() {
+        val once = "One-time payment"
+        for (suffix in listOf("", "&recur=ONETIME", "&purpose=note%20recur%3DMONTHLY")) {
+            assertEquals(Verdict.InsufficientEvidence, verdict(once, "mandate", suffix))
+        }
+        for (message in listOf("Free trial", "Single ticket", "One-time password",
+            "One-time fee then monthly billing", "Ek baar pay karo phir har mahine")) {
+            assertEquals(message, Verdict.InsufficientEvidence, verdict(message, "mandate", "&recur=MONTHLY"))
+        }
+        assertEquals(Verdict.HighRiskContradiction, verdict(once, "mandate", "&recur=YEARLY"))
+        assertEquals(Verdict.HighRiskContradiction, verdict("हमेशा मुफ्त", "mandate", "&recur=DAILY"))
+        val pay = UpiUriParser.parse("upi://pay?pa=demo@invalid&purpose=10") as UpiParseResult.Success
+        assertEquals(PaymentDirection.OUTGOING_DEBIT, pay.payload.direction)
+        assertEquals(Verdict.InsufficientEvidence, verdict(once, "pay", "&purpose=10"))
+    }
+
+    @Test
+    fun ambiguousEvidenceNeverSuppliesPaymentDirection() {
+        for (suffix in listOf("&am=3&am=4", "&recur=INVALID", "&amrule=OTHER")) {
+            val parsed = UpiUriParser.parse("upi://pay?pa=demo@invalid$suffix")
+            assertTrue(parsed is UpiParseResult.Failure)
+            assertEquals(null, parsed.evaluationEvidence()?.paymentDirection)
+            assertEquals(Verdict.CautionVerify, verdict("Scan to receive money", "pay", suffix))
+        }
+        assertEquals(null, UpiUriParser.parse("unrelated").evaluationEvidence())
     }
 }

@@ -1,5 +1,8 @@
 package app.scamlens.android.core.upi
 
+import app.scamlens.android.core.ArtifactType
+import app.scamlens.android.core.EvaluationSignal
+import app.scamlens.android.core.SignalKind
 import app.scamlens.android.core.Evidence
 import app.scamlens.android.core.PaymentDirection
 
@@ -68,4 +71,17 @@ sealed interface UpiParseResult {
         val error: UpiParseError,
         val detail: String,
     ) : UpiParseResult
+}
+
+/** Keep ambiguous linked UPI requests visible without trusting any partial fields. */
+fun UpiParseResult.evaluationEvidence(): Evidence? = when (this) {
+    is UpiParseResult.Success -> evidence
+    is UpiParseResult.Failure -> when (error) {
+        UpiParseError.DUPLICATE_PARAMETER, UpiParseError.INVALID_MANDATE_PARAMS -> Evidence(
+            artifactType = ArtifactType.QR_UPI,
+            signals = listOf(EvaluationSignal(SignalKind.CAUTION,
+                "Payment details are ambiguous or unsupported. Verify the request independently.")),
+        )
+        else -> null
+    }
 }
