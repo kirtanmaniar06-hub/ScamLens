@@ -34,3 +34,15 @@ class Tests(unittest.TestCase):
             p=Path(tmp)/'cases'
             p.write_text('{"case_id":"case"}\n'*2)
             with self.assertRaises(ValueError):read(p)
+
+class DashboardTest(unittest.TestCase):
+    def test_only_aggregate_cells(self):
+        from dashboard import render
+        sample=dict(mode='regression',evaluated=1,unsupported={},message='PRIVATE_VALUE',
+                    breakdown=[dict(family='C1',language='Hindi',verdict=CAUTION,matched=True,count=1)])
+        page=render(sample)
+        self.assertNotIn('PRIVATE_VALUE',page)
+        self.assertIn('default-src',page)
+        for change in [dict(mode='research'),dict(evaluated=2),dict(breakdown=[])]:
+            with self.assertRaises(ValueError):
+                render({**sample,**change})

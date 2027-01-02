@@ -1,4 +1,4 @@
-"""Offline C3/C4 rules benchmark. Inputs are always data, never opened as links."""
+"""Offline C1–C6 rules benchmark. Inputs are always data, never opened as links."""
 import argparse, base64, collections, hashlib, json, re, subprocess
 from pathlib import Path
 from datetime import datetime
@@ -104,7 +104,8 @@ def score(args):
     for k,row in cases.items():
         if research and row['split']!='test':continue
         if args.case and k!=args.case:continue
-        if row['primary_family'] not in ('C3','C4'):
+        supported=('C3','C4') if research else ('C1','C2','C3','C4','C5','C6')
+        if row['primary_family'] not in supported:
             unsupported[row['primary_family']]+=1
             continue
         inp=inputs[k]
@@ -115,7 +116,14 @@ def score(args):
             if not research:uri=uri.replace('upi[:]//','upi://',1)
         else:
             check(inp['pair_basis'] in ('missing','unrelated'),'invalid linkage')
-        requests[k]='\t'.join((k,encode(inp['message']),encode(uri)))+'\n'
+        # Only simulation outputs, never case annotations, context or family IDs.
+        simulation = not research and inp['pair_basis']=='scenario'
+        fields=[inp.get('channel') or ''] + [
+            (obs.get(field) or '') if simulation else ''
+            for field in ('channel_id','registry','url','ascii_host','authority',
+                          'filename','simulated_static_result')]
+        mode='simulation' if not research else 'upi'
+        requests[k]='\t'.join([k,mode,*map(encode,[inp['message'],uri,*fields])])+'\n'
     check(requests,'no supported cases')
     run=subprocess.run(['java','-jar',str(args.jar)],input=''.join(requests.values()),text=True,
                        capture_output=True,timeout=120,check=True)
@@ -129,7 +137,11 @@ def score(args):
         if research:
             result.update(ground_truth=row['ground_truth'],is_hard_negative=row['is_hard_negative'])
         else:
-            result['matched']=row['expected_verdict']==VERDICTS[v]
+            expected=row.get('expected_rule_ids')
+            result['matched']=(row['expected_verdict']==VERDICTS[v] and
+                               (expected is None or sorted(expected)==list(filter(None,rules.split(',')))))
+        if not research and row['primary_family'] not in ('C3','C4') and state=='missing':
+            result['status']='not_applicable'
         results[k]=result
     check(results.keys()==requests.keys(),'missing prediction')
     rows=list(results.values())
@@ -140,6 +152,11 @@ def score(args):
         if research:return metrics(group)
         return rate(sum(r['matched'] for r in group),len(group))
     summary['overall']=compute(rows)
+    if args.mode=='regression':
+        summary['breakdown']=[dict(family=f,language=l,verdict=v,matched=m,count=n)
+            for (f,l,v,m),n in sorted(collections.Counter(
+                (r['family'],r['language'],r['verdict'],r['matched']) for r in rows).items())]
+    summary['verdict_counts']=dict(collections.Counter(r['verdict'] for r in rows))
     for field in ('language','family'):
         summary[field]={x:compute([r for r in rows if r[field]==x]) for x in sorted({r[field] for r in rows})}
     if not research:
